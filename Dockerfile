@@ -2,12 +2,12 @@
 
 # ===== Build Stage =====
 # runner 와 같은 musl(alpine)로 맞춘다: sharp 등 네이티브 바이너리가 빌드 단계에서 musl 용으로 설치되도록
-FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine AS builder
 
 WORKDIR /app
 
 # pnpm 설치 (packageManager 필드와 버전 일치)
-RUN npm install -g pnpm@12.6.0
+RUN npm install -g pnpm@12.31.0
 
 # 전체 소스코드 복사
 COPY . .
@@ -28,7 +28,7 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm build
 
 # ===== Production Stage =====
-FROM node:24-alpine AS runner
+FROM node:26.15.1-alpine AS runner
 
 WORKDIR /app
 
